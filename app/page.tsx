@@ -1,65 +1,111 @@
-import Image from "next/image";
+const projectsData = [
+  {
+    id: 1,
+    title: "User Interface Design",
+    description: "Crafting intuitive and visually appealing interfaces for web and mobile applications.",
+    imageUrl: "/ui-design.jpg",
+    link: "#",
+  },
+  {
+    id: 2,
+    title: "Brand Identity",
+    description: "Creating cohesive brand identities that resonate with target audiences.",
+    imageUrl: "/brand-identity.jpg",
+    link: "#",
+  },
+  {
+    id: 3,
+    title: "Illustration",
+    description: "Producing custom illustrations to enhance storytelling and visual communication.",
+    imageUrl: "/illustration.jpg",
+    link: "#",
+  },
+];
 
-export default function Home() {
+const reviewsData = [
+  {
+    id: 1,
+    name: "Alice Johnson",
+    role: "Marketing Director",
+    review: "Watme transformed our brand identity and helped us connect with our audience in a meaningful way.",
+    avatarUrl: "/avatar1.jpg",
+  },
+  {
+    id: 2,
+    name: "Bob Smith",
+    role: "Product Manager",
+    review: "The user interface design provided by Watme was intuitive and visually stunning. Highly recommended!",
+    avatarUrl: "/avatar2.jpg",
+  },
+  {
+    id: 3,
+    name: "Charlie Davis",
+    role: "Creative Lead",
+    review: "Watme's custom illustrations added a unique touch to our marketing materials, making them stand out.",
+    avatarUrl: "/avatar3.jpg",
+  },
+];
+
+
+const page = () => {
   return (
-    <div className="flex flex-col flex-1 items-center justify-center bg-zinc-50 font-sans dark:bg-black">
-      <main className="flex flex-1 w-full max-w-3xl flex-col items-center justify-between py-32 px-16 bg-white dark:bg-black sm:items-start">
-        <Image
-          className="dark:invert"
-          src="/next.svg"
-          alt="Next.js logo"
-          width={100}
-          height={20}
-          priority
-        />
-        <div className="flex flex-col items-center gap-6 text-center sm:items-start sm:text-left">
-          <h1 className="max-w-xs text-3xl font-semibold leading-10 tracking-tight text-black dark:text-zinc-50">
-            To get started, edit the page.tsx file.
-          </h1>
-          <p className="max-w-md text-lg leading-8 text-zinc-600 dark:text-zinc-400">
-            Looking for a starting point or more instructions? Head over to{" "}
-            <a
-              href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Templates
-            </a>{" "}
-            or the{" "}
-            <a
-              href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Learning
-            </a>{" "}
-            center.
+    <div className="min-h-screen bg-gray-50 flex flex-col">
+      <section className="bg-gray-700 py-20">
+      <main className="flex-1 flex items-center justify-center">
+        <div className="text-center max-w-2xl">
+          <h1 className="text-4xl font-bold">Welcome to watme!</h1>
+          <p className="mt-6 text-lg leading-8 text-gray-300">
+            Welcome to watme, your go-to platform for discovering and sharing amazing content. Explore a world of creativity and inspiration with us!
           </p>
+          <div className="mt-10 flex items-center justify-center gap-x-6">
+            <button className="rounded-md bg-blue-600 px-5 py-3 text-sm font-semibold text-white shadow-sm hover:bg-blue-500 transition colors">Get Started</button>
+            <button className="text-sm font-semibold leading-6 text-gray-900 hover:text-blue-600 transition colors">Learn More <span aria-hidden="true">→</span> </button>
+          </div>
         </div>
-        <div className="flex flex-col gap-4 text-base font-medium sm:flex-row">
-          <a
-            className="flex h-12 w-full items-center justify-center gap-2 rounded-full bg-foreground px-5 text-background transition-colors hover:bg-[#383838] dark:hover:bg-[#ccc] md:w-[158px]"
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <Image
-              className="dark:invert"
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={16}
-              height={16}
-            />
-            Deploy Now
-          </a>
-          <a
-            className="flex h-12 w-full items-center justify-center rounded-full border border-solid border-black/[.08] px-5 transition-colors hover:border-transparent hover:bg-black/[.04] dark:border-white/[.145] dark:hover:bg-[#1a1a1a] md:w-[158px]"
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Documentation
-          </a>
-        </div>
+        <img src="/favicon.png" alt="watme logo" className="animate-pulse w-32 h-32 mt-10" />
       </main>
+      </section>
+      <section className="bg-white py-24 sm:py-32">
+        <div className="mx-auto max-w-7xl px-6 lg:px-8">
+          <h3 className="text-3xl font-bold tracking-tight text-gray-900 sm:text-4xl">Our Projects</h3>
+            <p className="mt-2 text-lg leading-8 text-gray-600">Explore some of our recent projects that showcase our expertise and creativity.</p>
+            </div>
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+          {projectsData.map((project) => (
+            <div key={project.id} className="bg-gray-100 rounded-lg overflow-hidden shadow-md">
+              <img src={project.imageUrl} alt={project.title} className="w-full h-48 object-cover" />
+              <div className="p-6">
+                <h3 className="text-xl font-semibold">{project.title}</h3>
+                <p className="mt-2 text-gray-600">{project.description}</p>
+                <a href={project.link} className="mt-6 inline-block text-blue-600 hover:text-blue-800 transition colors">Learn More</a>
+              </div>
+            </div>
+          ))}
+        </div>
+      </section>
+      <section className="bg-gray-50 py-24 sm:py-32">
+        <div className="mx-auto max-w-7xl px-6 lg:px-8">
+          <h3 className="text-3xl font-bold tracking-tight text-gray-900 sm:text-4xl">What Our Clients Say</h3>
+          <p className="mt-2 text-lg leading-8 text-gray-600">Hear from our satisfied clients about their experience working with us.</p>
+        </div>
+
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
+          {reviewsData.map((review) => (
+            <div key={review.id} className="bg-white p-8 rounded-2xl shadow-sm">
+              <p className="text-gray-700">{review.review}</p>
+              <div className="flex items-center gap-x-4">
+                <img src={review.avatarUrl} alt={review.name} className="w-12 h-12 rounded-full bg-gray-50 object-cover" />
+                <div>
+                  <h4 className="text-sm font-semibold text-gray-900">{review.name}</h4>
+                  <p className="text-sm text-gray-500">{review.role}</p>
+                </div>
+              </div>
+            </div>
+          ))}
+        </div>
+      </section>
     </div>
-  );
+  )
 }
+
+export default page
